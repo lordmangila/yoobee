@@ -11,14 +11,27 @@
 # 3. Use capitalize) on each name.
 # 4. Print Hi followed by the two names.
 
+class NameParser:
+    def __init__(self, name):
+        self.name = name
+
+        # extract the first and last name on initialization
+        self.parse_name()
+
+    def parse_name(self):
+        # find the space in the given string
+        space_index = self.name.find(" ")
+
+        # use the space index to determine the first and last name
+        self.first_name = self.name[:space_index].capitalize()
+        self.last_name = self.name[space_index + 1:].capitalize()
+
+    def greet(self):
+        # output the greeting
+        print(f"Hi {self.first_name} {self.last_name}")
+
+# get the user's input
 name = input("Enter your first and last name, separated by a single space: ")
 
-# find the space in the given string
-space_index = name.find(" ")
-
-# use the space index to determine the first and last name
-first_name = name[:space_index].capitalize()
-last_name = name[space_index + 1:].capitalize()
-
-# output the greeting
-print(f"Hi {first_name} {last_name}")
+parser = NameParser(name)
+parser.greet()
