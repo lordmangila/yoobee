@@ -44,6 +44,17 @@ class Book:
 
         print("Successfully added book record")
 
+    # update as of December 1, 2026
+    # store a new record using setdefault to avoid overwriting an existing value
+    def add_using_setdefault(self, title: str, author: str) -> None:
+        new_author = self.books.setdefault(title, author)
+        
+        # if the new_author is the same as the author, then the new record is inserted
+        if new_author == author:
+            print("Successfully added book record")
+        else:
+            print("Failed to add record. Book already exists")
+
     # remove an existing record based on the title
     def remove(self, title) -> None:
         if not self.get(title):
@@ -138,7 +149,8 @@ Available Commands:
     def execute(self) -> None:
         # call corresponding book class method based on the action
         if self.action == "ADD":
-            self.book.add(self.title, self.author)
+            # self.book.add(self.title, self.author)
+            self.book.add_using_setdefault(self.title, self.author)
         elif self.action == "REMOVE":
             self.book.remove(self.title)
         elif self.action == "SEARCH":
